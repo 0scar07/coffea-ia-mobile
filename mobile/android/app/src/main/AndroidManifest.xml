@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sin esto, cualquier conexion de red desde la app falla con
+         "SocketException: Connection failed (OS Error: Operation not
+         permitted, errno = 1)": Android bloquea el socket a nivel de SO
+         antes de siquiera intentar la conexion. Flutter no la agrega por
+         defecto; hay que declararla explicitamente. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="coffea_ia"
         android:name="${applicationName}"
