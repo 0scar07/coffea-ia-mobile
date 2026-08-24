@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/api_client.dart';
 import '../../data/models.dart';
-import '../../state/home_state.dart';
-import '../../state/providers.dart';
+import '../../state/workspace_controller.dart';
+import '../../state/workspace_state.dart';
 import '../../theme/coffea_theme.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -12,18 +12,18 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final async = ref.watch(homeControllerProvider);
+    final async = ref.watch(workspaceControllerProvider);
     return Scaffold(
       body: SafeArea(
         child: async.when(
           loading: () => const _CargandoView(),
           error: (err, _) => _ErrorView(
             mensaje: err is ApiException ? err.message : 'No se pudo cargar el resumen.',
-            onReintentar: () => ref.read(homeControllerProvider.notifier).recargar(),
+            onReintentar: () => ref.read(workspaceControllerProvider.notifier).recargar(),
           ),
           data: (data) => RefreshIndicator(
             color: CoffeaColors.terracota,
-            onRefresh: () => ref.read(homeControllerProvider.notifier).recargar(),
+            onRefresh: () => ref.read(workspaceControllerProvider.notifier).recargar(),
             child: _ResumenView(data: data),
           ),
         ),
@@ -89,28 +89,74 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-class _ResumenView extends StatelessWidget {
-  final HomeData data;
+class _ResumenView extends ConsumerWidget {
+  final WorkspaceData data;
   const _ResumenView({required this.data});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final diasCount = data.dataset.datos.map((r) => r.dat).toSet().length;
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(24, 6, 24, 24),
       children: [
         _TopBar(fuente: data.dataset.fuente),
         const SizedBox(height: 22),
-        if (data.hallazgo != null) _HallazgoPrincipal(hallazgo: data.hallazgo!, totalVariables: data.mejoresPorVariable.length, diasCount: data.diasCount),
-        const SizedBox(height: 22),
-        Container(height: 1, color: CoffeaColors.border),
+        if (!data.ajustado)
+          _SinAjustarCard(onIrAAjustar: () => ref.read(tabIndexProvider.notifier).state = 1)
+        else ...[
+          if (data.hallazgo != null)
+            _HallazgoPrincipal(
+              hallazgo: data.hallazgo!,
+              totalVariables: data.mejoresPorVariable.length,
+              diasCount: diasCount,
+            ),
+          const SizedBox(height: 22),
+          Container(height: 1, color: CoffeaColors.border),
+          const SizedBox(height: 18),
+          Text('Mejor ajuste por variable', style: CoffeaTextStyles.serif(fontSize: 17)),
+          const SizedBox(height: 6),
+          _TablaMejorAjuste(items: data.mejoresPorVariable),
+        ],
         const SizedBox(height: 18),
-        Text('Mejor ajuste por variable', style: CoffeaTextStyles.serif(fontSize: 17)),
-        const SizedBox(height: 6),
-        _TablaMejorAjuste(items: data.mejoresPorVariable),
-        const SizedBox(height: 18),
-        if (data.variablesFaltantes.isNotEmpty) _PendienteCard(variables: data.variablesFaltantes),
+        if (!data.variablesDisponibles.contains('diametro')) const _PendienteCard(variables: ['diametro']),
       ],
+    );
+  }
+}
+
+class _SinAjustarCard extends StatelessWidget {
+  final VoidCallback onIrAAjustar;
+  const _SinAjustarCard({required this.onIrAAjustar});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: CoffeaColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('SIGUIENTE PASO', style: CoffeaTextStyles.eyebrow(color: CoffeaColors.terracota)),
+          const SizedBox(height: 8),
+          Text(
+            'Todavía no se ha ejecutado el ajuste de los modelos con esta configuración. '
+            'Ve a Datos y configuración, elige qué variables y modelos incluir, y presiona '
+            'Ejecutar ajuste.',
+            style: CoffeaTextStyles.sans(fontSize: 13, color: CoffeaColors.inkMuted, letterSpacing: 0),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: CoffeaColors.terracota),
+            onPressed: onIrAAjustar,
+            child: const Text('Ir a Datos y configuración'),
+          ),
+        ],
+      ),
     );
   }
 }

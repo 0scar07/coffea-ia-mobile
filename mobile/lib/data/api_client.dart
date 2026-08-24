@@ -77,6 +77,14 @@ class ApiClient {
     return DatasetResponse.fromJson(json);
   }
 
+  Future<DatasetResponse> subirDatosReales({required List<int> bytes, required String nombreArchivo}) async {
+    final request = http.MultipartRequest('POST', _uri('/datasets/real/upload'))
+      ..files.add(http.MultipartFile.fromBytes('archivo', bytes, filename: nombreArchivo));
+    final streamed = await _client.send(request).timeout(const Duration(seconds: 30));
+    final resp = await http.Response.fromStream(streamed);
+    return DatasetResponse.fromJson(_decode(resp));
+  }
+
   Future<FitResponse> ajustar({
     required List<RegistroLargo> datos,
     required List<String> variables,
