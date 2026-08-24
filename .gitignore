@@ -1,3 +1,4 @@
+# Backend (Python)
 __pycache__/
 *.pyc
 .venv/
@@ -5,8 +6,24 @@ venv/
 *.egg-info/
 .pytest_cache/
 
-# Flutter / Dart (para cuando arranque la fase 2)
+# Flutter / Dart
 mobile/.dart_tool/
-mobile/.flutter-plugin-dependencies
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
 mobile/build/
 mobile/**/ephemeral/
+
+# Claude Code (archivos de sesion, no son parte del proyecto)
+.claude/
+
+# Credenciales / config local -- nunca deben subirse
+.env
+.env.*
+*.pem
+*.key
+*secrets*
+*credentials*
+google-services.json
+GoogleService-Info.plist
+key.properties
