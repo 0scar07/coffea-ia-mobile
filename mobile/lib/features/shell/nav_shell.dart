@@ -6,7 +6,7 @@ import '../../theme/coffea_theme.dart';
 import '../datos/datos_screen.dart';
 import '../estadistica/estadistica_screen.dart';
 import '../home/home_screen.dart';
-import '../placeholder_screen.dart';
+import '../mas/mas_screen.dart';
 import '../resultados/resultados_screen.dart';
 
 /// Shell de navegación: tab bar de 5 destinos, igual estructura que el diseño
@@ -21,7 +21,7 @@ class NavShell extends ConsumerWidget {
     DatosScreen(),
     ResultadosScreen(),
     EstadisticaScreen(),
-    PlaceholderScreen(titulo: 'Más', icono: Icons.more_horiz_rounded),
+    MasScreen(),
   ];
 
   @override

@@ -110,4 +110,44 @@ class ApiClient {
     });
     return TTestResultado.fromJson(json);
   }
+
+  Future<List<String>> sugerencias({required String fuente}) async {
+    final json = await _getJson('/suggestions', {'fuente': fuente});
+    return (json['sugerencias'] as List).cast<String>();
+  }
+
+  Future<List<int>> reportePdf({
+    required List<RegistroLargo> datos,
+    required List<AjusteResultado> resultados,
+    required List<String> variables,
+    required List<String> modelos,
+    required String fuente,
+    required String etiquetaLote,
+    String cita = '',
+  }) async {
+    final resp = await _client
+        .post(
+          _uri('/report/pdf'),
+          headers: const {'Content-Type': 'application/json'},
+          body: jsonEncode({
+            'datos': datos.map((d) => d.toJson()).toList(),
+            'resultados': resultados.map((r) => r.toJson()).toList(),
+            'variables': variables,
+            'modelos': modelos,
+            'fuente': fuente,
+            'etiqueta_lote': etiquetaLote,
+            'cita': cita,
+          }),
+        )
+        .timeout(const Duration(seconds: 60));
+    if (resp.statusCode < 200 || resp.statusCode >= 300) {
+      String detalle = resp.body;
+      try {
+        final parsed = jsonDecode(resp.body);
+        if (parsed is Map && parsed['detail'] != null) detalle = parsed['detail'].toString();
+      } catch (_) {}
+      throw ApiException('Error ${resp.statusCode}: $detalle');
+    }
+    return resp.bodyBytes;
+  }
 }
