@@ -7,6 +7,7 @@ import '../../state/workspace_controller.dart';
 import '../../state/workspace_state.dart';
 import '../../theme/coffea_theme.dart';
 import '../../util/estadisticas.dart';
+import '../common/sin_ajustar_view.dart';
 import 'curva_chart.dart';
 
 /// Pantalla 3 -- "Resultados de ajuste": para la variable seleccionada,
@@ -41,7 +42,12 @@ class _ResultadosScreenState extends ConsumerState<ResultadosScreen> {
           ),
           data: (data) {
             if (!data.ajustado) {
-              return _SinAjustarView(onIrADatos: () => ref.read(tabIndexProvider.notifier).state = 1);
+              return SinAjustarView(
+                icono: Icons.show_chart_rounded,
+                titulo: 'Aún no se ha ajustado ningún modelo',
+                mensaje: 'Ve a Datos y configuración para elegir variables y modelos, y ejecutar el ajuste.',
+                onIrADatos: () => ref.read(tabIndexProvider.notifier).state = 1,
+              );
             }
             final variables = data.mejoresPorVariable.map((m) => m.variable).toList();
             if (variables.isEmpty) {
@@ -60,40 +66,6 @@ class _ResultadosScreenState extends ConsumerState<ResultadosScreen> {
               onSeleccionar: (v) => setState(() => _variableSeleccionada = v),
             );
           },
-        ),
-      ),
-    );
-  }
-}
-
-class _SinAjustarView extends StatelessWidget {
-  final VoidCallback onIrADatos;
-  const _SinAjustarView({required this.onIrADatos});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.show_chart_rounded, size: 34, color: CoffeaColors.piedra),
-            const SizedBox(height: 14),
-            Text('Aún no se ha ajustado ningún modelo', textAlign: TextAlign.center, style: CoffeaTextStyles.serif(fontSize: 19)),
-            const SizedBox(height: 8),
-            Text(
-              'Ve a Datos y configuración para elegir variables y modelos, y ejecutar el ajuste.',
-              textAlign: TextAlign.center,
-              style: CoffeaTextStyles.sans(fontSize: 12.5, color: CoffeaColors.inkFaint),
-            ),
-            const SizedBox(height: 18),
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: CoffeaColors.terracota),
-              onPressed: onIrADatos,
-              child: const Text('Ir a Datos y configuración'),
-            ),
-          ],
         ),
       ),
     );

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../state/workspace_controller.dart';
 import '../../theme/coffea_theme.dart';
 import '../datos/datos_screen.dart';
+import '../estadistica/estadistica_screen.dart';
 import '../home/home_screen.dart';
 import '../placeholder_screen.dart';
 import '../resultados/resultados_screen.dart';
@@ -19,7 +20,7 @@ class NavShell extends ConsumerWidget {
     HomeScreen(),
     DatosScreen(),
     ResultadosScreen(),
-    PlaceholderScreen(titulo: 'Estadística · prueba t', icono: Icons.bar_chart_rounded),
+    EstadisticaScreen(),
     PlaceholderScreen(titulo: 'Más', icono: Icons.more_horiz_rounded),
   ];
 
