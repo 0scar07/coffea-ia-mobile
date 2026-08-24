@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+pandas
+scipy
+openpyxl
+python-multipart
+plotly
+kaleido==0.2.1
+fpdf2
+Pillow
+pytest
+httpx
