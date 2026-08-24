@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// Tokens de diseño portados de "Coffea IA - App.dc.html" (paleta "cuaderno de
 /// campo editorial"): Espresso / Terracota / Piedra / Hoja / Hueso.
@@ -51,23 +50,28 @@ class EstadoAjusteColors {
 class CoffeaTextStyles {
   CoffeaTextStyles._();
 
-  /// Serif editorial para títulos (Newsreader).
+  /// Serif editorial para títulos (Newsreader, empaquetada localmente en
+  /// assets/fonts/ -- no depende del CDN de Google Fonts en tiempo de ejecución).
   static TextStyle serif({
     double fontSize = 16,
     FontWeight fontWeight = FontWeight.w400,
     Color color = CoffeaColors.espresso,
     double letterSpacing = 0,
     double? height,
+    bool italic = false,
   }) =>
-      GoogleFonts.newsreader(
+      TextStyle(
+        fontFamily: 'Newsreader',
         fontSize: fontSize,
         fontWeight: fontWeight,
+        fontStyle: italic ? FontStyle.italic : FontStyle.normal,
         color: color,
         letterSpacing: letterSpacing,
         height: height,
       );
 
-  /// Sans para datos y cuerpo (IBM Plex Sans), con cifras tabulares opcionales.
+  /// Sans para datos y cuerpo (IBM Plex Sans, empaquetada localmente), con
+  /// cifras tabulares opcionales.
   static TextStyle sans({
     double fontSize = 13,
     FontWeight fontWeight = FontWeight.w400,
@@ -75,7 +79,8 @@ class CoffeaTextStyles {
     double letterSpacing = 0,
     bool tabularNums = false,
   }) =>
-      GoogleFonts.ibmPlexSans(
+      TextStyle(
+        fontFamily: 'IBM Plex Sans',
         fontSize: fontSize,
         fontWeight: fontWeight,
         color: color,
@@ -94,6 +99,7 @@ class CoffeaTextStyles {
 ThemeData buildCoffeaTheme() {
   final base = ThemeData(
     useMaterial3: true,
+    fontFamily: 'IBM Plex Sans',
     colorScheme: ColorScheme.fromSeed(
       seedColor: CoffeaColors.terracota,
       primary: CoffeaColors.terracota,
