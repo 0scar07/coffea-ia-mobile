@@ -41,15 +41,30 @@ class ApiClient {
 
   Uri _uri(String path, [Map<String, String>? query]) => Uri.parse('$baseUrl$path').replace(queryParameters: query);
 
+  /// Envuelve cualquier fallo a nivel de conexion (timeout, connection
+  /// refused, host unreachable, etc.) en un ApiException con el mensaje real
+  /// del error -- sin esto, un fallo de red que no sea "respuesta HTTP con
+  /// error" se perdia silenciosamente y la UI mostraba un mensaje generico
+  /// que no decia nada sobre la causa real.
+  Future<T> _conRed<T>(Future<T> Function() accion) async {
+    try {
+      return await accion();
+    } on ApiException {
+      rethrow;
+    } catch (e) {
+      throw ApiException('No se pudo conectar con $baseUrl: $e');
+    }
+  }
+
   Future<Map<String, dynamic>> _getJson(String path, [Map<String, String>? query]) async {
-    final resp = await _client.get(_uri(path, query)).timeout(const Duration(seconds: 20));
+    final resp = await _conRed(() => _client.get(_uri(path, query)).timeout(const Duration(seconds: 20)));
     return _decode(resp);
   }
 
   Future<Map<String, dynamic>> _postJson(String path, Map<String, dynamic> body) async {
-    final resp = await _client
+    final resp = await _conRed(() => _client
         .post(_uri(path), headers: const {'Content-Type': 'application/json'}, body: jsonEncode(body))
-        .timeout(const Duration(seconds: 30));
+        .timeout(const Duration(seconds: 30)));
     return _decode(resp);
   }
 
@@ -78,10 +93,12 @@ class ApiClient {
   }
 
   Future<DatasetResponse> subirDatosReales({required List<int> bytes, required String nombreArchivo}) async {
-    final request = http.MultipartRequest('POST', _uri('/datasets/real/upload'))
-      ..files.add(http.MultipartFile.fromBytes('archivo', bytes, filename: nombreArchivo));
-    final streamed = await _client.send(request).timeout(const Duration(seconds: 30));
-    final resp = await http.Response.fromStream(streamed);
+    final resp = await _conRed(() async {
+      final request = http.MultipartRequest('POST', _uri('/datasets/real/upload'))
+        ..files.add(http.MultipartFile.fromBytes('archivo', bytes, filename: nombreArchivo));
+      final streamed = await _client.send(request).timeout(const Duration(seconds: 30));
+      return http.Response.fromStream(streamed);
+    });
     return DatasetResponse.fromJson(_decode(resp));
   }
 
@@ -125,7 +142,7 @@ class ApiClient {
     required String etiquetaLote,
     String cita = '',
   }) async {
-    final resp = await _client
+    final resp = await _conRed(() => _client
         .post(
           _uri('/report/pdf'),
           headers: const {'Content-Type': 'application/json'},
@@ -139,7 +156,7 @@ class ApiClient {
             'cita': cita,
           }),
         )
-        .timeout(const Duration(seconds: 60));
+        .timeout(const Duration(seconds: 60)));
     if (resp.statusCode < 200 || resp.statusCode >= 300) {
       String detalle = resp.body;
       try {
