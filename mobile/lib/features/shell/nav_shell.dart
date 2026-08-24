@@ -6,6 +6,7 @@ import '../../theme/coffea_theme.dart';
 import '../datos/datos_screen.dart';
 import '../home/home_screen.dart';
 import '../placeholder_screen.dart';
+import '../resultados/resultados_screen.dart';
 
 /// Shell de navegación: tab bar de 5 destinos, igual estructura que el diseño
 /// aprobado (Inicio · Datos · Ajuste · Prueba t · Más). El índice activo vive
@@ -17,7 +18,7 @@ class NavShell extends ConsumerWidget {
   static const _screens = [
     HomeScreen(),
     DatosScreen(),
-    PlaceholderScreen(titulo: 'Resultados de ajuste', icono: Icons.tune_rounded),
+    ResultadosScreen(),
     PlaceholderScreen(titulo: 'Estadística · prueba t', icono: Icons.bar_chart_rounded),
     PlaceholderScreen(titulo: 'Más', icono: Icons.more_horiz_rounded),
   ];
