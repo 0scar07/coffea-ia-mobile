@@ -48,7 +48,7 @@
 	<!--
 	  Permite trafico HTTP sin cifrar (App Transport Security lo bloquea por
 	  defecto desde iOS 9). El backend de Coffea IA corre en HTTP plano en la
-	  red local -- sin esto, la app no puede conectarse. Si en el futuro el
+	  red local: sin esto, la app no puede conectarse. Si en el futuro el
 	  backend se sirve por HTTPS, esta excepcion debe eliminarse.
 	-->
 	<key>NSAppTransportSecurity</key>

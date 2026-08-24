@@ -3,7 +3,7 @@
   Permite trafico HTTP sin cifrar (cleartext), bloqueado por Android desde la
   API 28 (Android 9) a menos que se permita explicitamente. El backend de
   Coffea IA corre en HTTP plano en la red local del desarrollador/usuario
-  (no hay dominio publico con HTTPS) -- sin esto, la app se conecta
+  (no hay dominio publico con HTTPS): sin esto, la app se conecta
   silenciosamente a nada y muestra "no se pudo conectar con el backend".
 
   Si en el futuro el backend se sirve por HTTPS (dominio real, certificado),
