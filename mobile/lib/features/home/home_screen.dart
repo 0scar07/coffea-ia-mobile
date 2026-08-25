@@ -5,6 +5,7 @@ import '../../data/api_client.dart';
 import '../../data/models.dart';
 import '../../state/workspace_controller.dart';
 import '../../state/workspace_state.dart';
+import '../../theme/coffea_mark.dart';
 import '../../theme/coffea_theme.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -172,12 +173,7 @@ class _TopBar extends StatelessWidget {
       children: [
         Row(
           children: [
-            Container(
-              width: 29,
-              height: 29,
-              decoration: BoxDecoration(color: CoffeaColors.espresso, borderRadius: BorderRadius.circular(10)),
-              child: const Icon(Icons.eco_outlined, size: 15, color: Color(0xFFD9724F)),
-            ),
+            const CoffeaLogoBadge(size: 29),
             const SizedBox(width: 9),
             RichText(
               text: TextSpan(

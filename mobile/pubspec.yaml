@@ -52,6 +52,9 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
 
+  flutter_launcher_icons: ^0.14.3
+  flutter_native_splash: ^2.4.4
+
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -106,3 +109,29 @@ flutter:
           weight: 600
         - asset: assets/fonts/IBMPlexSans-Variable.ttf
           weight: 700
+
+# Icono de la app: reusa la marca del grano de cafe del diseno aprobado
+# (elipse + hendidura, coral sobre espresso) -- generado y aprobado antes de
+# aplicarse. adaptive_icon_foreground es transparente (RGBA) para que Android
+# pueda enmascararlo con cualquier forma de icono del launcher.
+flutter_launcher_icons:
+  image_path: "assets/icon/icon.png"
+  android: true
+  ios: true
+  adaptive_icon_background: "#241B16"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  min_sdk_android: 21
+
+# Splash nativo: mismo fondo Hueso que el splash animado en Dart
+# (lib/splash/splash_screen.dart), sin logo aqui -- el logo aparece recien
+# con la animacion de fade-in de Flutter, para que el traspaso entre el
+# splash nativo y el animado sea una sola revelacion continua en vez de un
+# salto (el nativo no puede animar, asi que se deja liso y el logo entra
+# solo del lado de Flutter).
+flutter_native_splash:
+  color: "#FBF8F4"
+  android_12:
+    color: "#FBF8F4"
+  android: true
+  ios: true
+  web: false

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'features/shell/nav_shell.dart';
+import 'splash/splash_screen.dart';
 import 'theme/coffea_theme.dart';
 
 void main() {
@@ -17,7 +17,7 @@ class CoffeaApp extends StatelessWidget {
       title: 'Coffea IA',
       debugShowCheckedModeBanner: false,
       theme: buildCoffeaTheme(),
-      home: const NavShell(),
+      home: const SplashScreen(),
     );
   }
 }
